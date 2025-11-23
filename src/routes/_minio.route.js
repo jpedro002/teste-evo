@@ -1,26 +1,26 @@
+import { listObjects } from 'src/controllers/_minio.controller'
 import { z } from 'zod'
-import { listObjects } from '../controllers'
 
-export default function minioRoutes(fastify) {
-	// GET /minio/objects - Lista todos os objetos do bucket
-	fastify.get(
-		'/objects',
-		{
-			schema: {
-				description: 'Lista todos os objetos do bucket MinIO',
-				tags: ['MinIO'],
-				querystring: z.object({
-					prefix: z
-						.string()
-						.optional()
-						.describe('Prefixo para filtrar objetos (opcional)'),
-					recursive: z
-						.enum(['true', 'false'])
-						.optional()
-						.describe('Busca recursiva (padrão: true)')
+export default async function minioRoutes(fastify) {
+	fastify.get('/list', {
+		schema: {
+			tags: ['MinIO'],
+			summary: 'Listar objetos do bucket',
+			querystring: z.object({
+				prefix: z.string().optional(),
+				recursive: z.string().optional()
+			}),
+			response: {
+				200: z.object({
+					success: z.boolean(),
+					data: z.object({
+						bucket: z.string(),
+						objects: z.array(z.any()),
+						count: z.number()
+					})
 				})
 			}
 		},
-		listObjects
-	)
+		handler: listObjects
+	})
 }

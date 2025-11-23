@@ -15,8 +15,7 @@ export const sessionController = () => {
 					OR: [
 						{ email: email.toLowerCase() },
 						{ login: email.toLowerCase() }
-					],
-					active: true
+					]
 				},
 				select: {
 					email: true,

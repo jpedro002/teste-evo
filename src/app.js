@@ -4,12 +4,10 @@ import {
 	serializerCompiler,
 	validatorCompiler
 } from 'fastify-type-provider-zod'
-import corsPlugin from 'src/plugins/_cors'
-import swaggerPlugin from 'src/plugins/_swagger'
+import { corsPlugin, jwtPlugin, swaggerPlugin } from 'src/plugins'
 import { z } from 'zod'
 import { errorHandler, useUtils } from './helpers'
-import { jwtPlugin } from './plugins'
-import { minioRoutes, segurancaRoutes } from './routes'
+import { minioRoutes, segurancaRoutes, whatsappWebhookRoutes } from './routes'
 
 export async function createApp() {
 	// biome-ignore lint/correctness/noUnusedVariables: <>
@@ -45,6 +43,9 @@ export async function createApp() {
 
 	// Registrar rotas do MinIO
 	server.register(minioRoutes, { prefix: '/api/minio' })
+
+	// Registrar rotas do webhook do WhatsApp
+	server.register(whatsappWebhookRoutes, { prefix: '/api/webhook' })
 
 	// if (settings.NODE_ENV === 'development') {
 	// 	server.addHook('onRequest', async () => {

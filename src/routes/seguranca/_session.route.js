@@ -43,7 +43,7 @@ export const sessionRoutes = fastify => {
 					login: z.string().describe('Login do usuário'),
 					name: z.string().describe('Nome completo do usuário'),
 					role: z.string().describe('Role do usuário'),
-					createdAt: z.date().describe('Data de criação (ISO 8601)'),
+					createdAt: z.string().datetime().describe('Data de criação (ISO 8601)'),
 					active: z.boolean().describe('Status ativo do usuário')
 				})
 			}),

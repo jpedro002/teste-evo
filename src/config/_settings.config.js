@@ -16,13 +16,28 @@ const NODE_ENV = process.env.NODE_ENV || 'development'
 
 // MinIO Settings
 const MINIO_ENDPOINT = process.env.MINIO_ENDPOINT || ''
-const MINIO_PORT = Number.parseInt(process.env.MINIO_PORT) || 9000
+const MINIO_PORT = Number.parseInt(process.env.MINIO_PORT, 10) || 9000
 const MINIO_ACCESS_KEY = process.env.MINIO_ACCESS_KEY || ''
 const MINIO_SECRET_KEY = process.env.MINIO_SECRET_KEY || ''
 const MINIO_USE_SSL = process.env.MINIO_USE_SSL === 'true'
 const MINIO_BUCKET_NAME =
 	process.env.MINIO_BUCKET_NAME || 'fiscalizacao-demandas'
 const MINIO_REGION = process.env.MINIO_REGION || '' // Vazio para self-hosted
+
+// Evolution API Settings
+const EVOLUTION_API_URL = process.env.EVOLUTION_API_URL || 'http://localhost:8080'
+const EVOLUTION_API_KEY = process.env.EVOLUTION_API_KEY || ''
+const EVOLUTION_INSTANCE_NAME = process.env.EVOLUTION_INSTANCE_NAME || ''
+
+// Gemini API Settings
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || ''
+
+// Redis Settings
+const REDIS_HOST = process.env.REDIS_HOST || 'localhost'
+const REDIS_PORT = Number.parseInt(process.env.REDIS_PORT, 10) || 6379
+const REDIS_PASSWORD = process.env.REDIS_PASSWORD || ''
+const REDIS_DB = Number.parseInt(process.env.REDIS_DB, 10) || 0
+const REDIS_CHAT_TTL = Number.parseInt(process.env.REDIS_CHAT_TTL, 10) || 86400 // 24 horas
 
 // console.log(process.env.MINIO_ACCESS_KEY, process.env)
 
@@ -43,7 +58,19 @@ const settings = {
 	MINIO_SECRET_KEY,
 	MINIO_USE_SSL,
 	MINIO_BUCKET_NAME,
-	MINIO_REGION
+	MINIO_REGION,
+	// Evolution API Settings
+	EVOLUTION_API_URL,
+	EVOLUTION_API_KEY,
+	EVOLUTION_INSTANCE_NAME,
+	// Gemini API Settings
+	GEMINI_API_KEY,
+	// Redis Settings
+	REDIS_HOST,
+	REDIS_PORT,
+	REDIS_PASSWORD,
+	REDIS_DB,
+	REDIS_CHAT_TTL,
 }
 
 export { settings }

@@ -30,8 +30,8 @@ function baseRouter(fastify, controller, options = {}) {
 		error: z.string().optional(),
 		message: z.string(),
 		statusCode: z.number().optional(),
-		details: z.any().optional(),
-		errors: z.any().optional()
+		details: z.unknown().optional(),
+		errors: z.unknown().optional()
 	})
 
 	const paginationSchema = z.object({
@@ -78,7 +78,7 @@ function baseRouter(fastify, controller, options = {}) {
 			description: `Cria um novo ${entityName}`,
 			...(createSchema && { body: createSchema }),
 			response: {
-				201: entitySchema || z.any(),
+				201: entitySchema || z.record(z.unknown()),
 				400: errorSchema
 			}
 		}
@@ -97,7 +97,7 @@ function baseRouter(fastify, controller, options = {}) {
 			params: idParamsSchema,
 			...(updateSchema && { body: updateSchema }),
 			response: {
-				200: entitySchema || z.any(),
+				200: entitySchema || z.record(z.unknown()),
 				400: errorSchema,
 				404: errorSchema
 			}
@@ -117,7 +117,7 @@ function baseRouter(fastify, controller, options = {}) {
 			querystring: queryParamsSchema,
 			response: {
 				200: z.object({
-					data: z.array(entitySchema || z.any()),
+					data: z.array(entitySchema || z.record(z.unknown())),
 					rowCount: z.number()
 				})
 			}
@@ -137,7 +137,7 @@ function baseRouter(fastify, controller, options = {}) {
 			querystring: fetchQueryParamsSchema,
 			response: {
 				200: z.object({
-					data: z.array(entitySchema || z.any()),
+					data: z.array(entitySchema || z.record(z.unknown())),
 					pagination: paginationSchema
 				})
 			}
@@ -154,7 +154,7 @@ function baseRouter(fastify, controller, options = {}) {
 			description: `Obtém um ${entityName} específico pelo ID`,
 			params: idParamsSchema,
 			response: {
-				200: entitySchema || z.any(),
+				200: entitySchema || z.record(z.unknown()),
 				404: errorSchema
 			}
 		}

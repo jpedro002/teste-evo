@@ -56,7 +56,15 @@ export function usuarioRoutes(fastify) {
 		schemas: {
 			createSchema: UsuarioCreateSchema,
 			updateSchema: UsuarioUpdateSchema,
-			entitySchema: z.any()
+			entitySchema: z.object({
+				id: z.string(),
+				login: z.string(),
+				email: z.string().email(),
+				name: z.string(),
+				role: z.string(),
+				active: z.boolean(),
+				createdAt: z.string().datetime()
+			})
 		}
 	})
 
